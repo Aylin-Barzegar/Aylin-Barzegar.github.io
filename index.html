@@ -858,6 +858,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9fe3e5; outline-offs
   .art-digits .digits-art span { height: 85px; font-size: clamp(33px, 11vw, 54px); }
 }
 
+#dialog-method:empty,
+#dialog-points:empty,
+#dialog-note:empty,
+.dialog-scroll h3:has(+ #dialog-method:empty),
+.dialog-scroll h3:has(+ #dialog-points:empty) {
+    display: none;
+}
 </style>
 
 </head>
@@ -907,11 +914,128 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9fe3e5; outline-offs
 <section aria-labelledby="pub-heading" class="section section-publications" id="publications">
 <div class="section-top"><span class="section-id">PUBLICATIONS</span></div>
 <div class="section-head"><div><h2 id="pub-heading">Selected<br/><em>publications.</em></h2></div></div>
+
 <div class="pub-list">
-<article class="pub-item reveal"><div class="pub-body"><p class="pub-category">DISTRIBUTED SYSTEMS / TRUST MANAGEMENT</p><h3>A Proposed Method for Adaptive Leader Selection and Replacement in PBFT Based on Behavioral Trust and Network Conditions</h3><p class="pub-authors">A. HosseinpurBarzegar · S. PashaZade</p><p class="pub-summary">A trust-aware approach to PBFT leader selection that separates long-term behavioral evidence from short-term network performance, helping avoid unnecessary trust penalties during temporary QoS degradation.</p><button class="read-link" data-detail="paper-pbft" type="button"><span class="read-label">Read research overview</span><span aria-hidden="true">↗</span></button></div><div class="pub-meta"><span class="status status-progress"><span class="status-dot"></span> In progress</span><span>Research manuscript</span></div></article>
-<article class="pub-item reveal"><div class="pub-body"><p class="pub-category">AI / ADVERSARIAL MACHINE LEARNING</p><h3>Artificial Intelligence Under Threat: An Analysis of Adversarial Attacks</h3><p class="pub-authors">A. HosseinpurBarzegar · E. Tashkhisi</p><p class="pub-summary">An analysis of adversarial threats to machine learning, including attack taxonomy, real-world consequences, and defense strategies across increasingly critical AI applications.</p><button class="read-link" data-detail="paper-adversarial" type="button"><span class="read-label">Read research overview</span><span aria-hidden="true">↗</span></button></div><div class="pub-meta"><span class="status status-progress"><span class="status-dot"></span> In progress</span><span>Research manuscript</span></div></article>
-<article class="pub-item reveal"><div class="pub-body"><p class="pub-category">CYBERSECURITY / RANSOMWARE</p><h3>Early Detection and Defense Against Ransomware Attacks</h3><p class="pub-authors">A. HosseinpurBarzegar · E. Tashkhisi</p><p class="pub-summary">An investigation of early ransomware identification that combines SHA-256 signature matching with machine-learning-based analysis of API calls to recognize suspicious behavior before encryption.</p><button class="read-link" data-detail="paper-ransomware" type="button"><span class="read-label">Read research overview</span><span aria-hidden="true">↗</span></button></div><div class="pub-meta"><span class="status status-accepted"><span class="status-dot"></span> Accepted · 2024</span><span>International Conference on Engineering and Information Technology · London, UK</span></div></article>
-<article class="pub-item reveal"><div class="pub-body"><p class="pub-category">MACHINE LEARNING / RECOMMENDER SYSTEMS</p><h3>The Importance of Using User Data in Building Intelligent Recommender Systems for Providing Personalized Services</h3><p class="pub-authors">M. Zakizadeh · A. HosseinpurBarzegar</p><p class="pub-summary">A study of how user data and filtering strategies can personalize digital services, covering collaborative, content-based, and hybrid approaches as well as privacy and scalability challenges.</p><button class="read-link" data-detail="paper-recommender" type="button"><span class="read-label">Read research overview</span><span aria-hidden="true">↗</span></button></div><div class="pub-meta"><span class="status status-accepted"><span class="status-dot"></span> Accepted · 2024</span><span>National Conference on New Technologies in Electrical, Computer, and Mechanical Engineering of Iran</span></div></article>
+
+  <!-- Recommender Systems -->
+  <article class="pub-item reveal">
+    <div class="pub-body">
+      <h3>The Importance of Using User Data in Building Intelligent Recommender Systems for Providing Personalized Services</h3>
+
+      <p class="pub-authors">
+        Mahdiyeh Zakizadeh · Aylin Hosseinpour Barzegar
+      </p>
+
+      <p class="pub-summary">
+        An investigation of how user data and machine learning 
+        can improve personalized recommendations, with attention 
+        to filtering methods, privacy, and scalability.
+      </p>
+
+      <button class="read-link" data-detail="paper-recommender" type="button">
+        <span class="read-label">Read research overview</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <div class="pub-meta">
+      <span class="status status-accepted">
+        <span class="status-dot"></span>
+        Accepted · 2024
+      </span>
+    </div>
+  </article>
+
+
+  <!-- Ransomware -->
+  <article class="pub-item reveal">
+    <div class="pub-body">
+      <h3>Early Detection and Defense Against Ransomware Attacks</h3>
+
+      <p class="pub-authors">
+        Aylin Hosseinpour Barzegar · Elham Tashkhisi
+      </p>
+
+      <p class="pub-summary">
+        A study of early ransomware detection before file encryption 
+        through SHA-256 signature matching, API call analysis, 
+        and random forest classification.
+      </p>
+
+      <button class="read-link" data-detail="paper-ransomware" type="button">
+        <span class="read-label">Read research overview</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <div class="pub-meta">
+      <span class="status status-accepted">
+        <span class="status-dot"></span>
+        Accepted · 2024
+      </span>
+    </div>
+  </article>
+
+
+  <!-- Adversarial Machine Learning -->
+  <article class="pub-item reveal">
+    <div class="pub-body">
+      <h3>A Comprehensive Review of Machine Learning Vulnerabilities to Adversarial Attacks and Defensive Strategies</h3>
+
+      <p class="pub-authors">
+        Aylin Hosseinpour Barzegar · Elham Tashkhisi
+      </p>
+
+      <p class="pub-summary">
+        A comprehensive review of adversarial machine learning,
+        covering data poisoning, evasion attacks, threat models,
+        and defensive strategies for improving model robustness.
+      </p>
+
+      <button class="read-link" data-detail="paper-adversarial" type="button">
+        <span class="read-label">Read research overview</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <div class="pub-meta">
+      <span class="status status-accepted">
+        <span class="status-dot"></span>
+        Accepted · 2026
+      </span>
+    </div>
+  </article>
+
+
+  <!-- Autonomous Vehicles and IoT -->
+  <article class="pub-item reveal">
+    <div class="pub-body">
+      <h3>Security and Economic Implications of Adversarial Attacks on Autonomous Vehicles and the Internet of Things</h3>
+
+      <p class="pub-authors">
+        Elham Tashkhisi · Aylin Hosseinpour Barzegar
+      </p>
+
+      <p class="pub-summary">
+        An analysis of the security vulnerabilities and potential 
+        economic consequences of adversarial attacks in autonomous 
+        vehicles and Internet of Things networks.
+      </p>
+
+      <button class="read-link" data-detail="paper-av-iot" type="button">
+        <span class="read-label">Read research overview</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <div class="pub-meta">
+      <span class="status status-progress">
+        <span class="status-dot"></span>
+        Under Review
+      </span>
+    </div>
+  </article>
+
 </div>
 </section>
 <section aria-labelledby="focus-heading" class="focus-section" id="research">
@@ -932,7 +1056,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9fe3e5; outline-offs
 <div class="project-list">
 <article class="project-entry reveal"><div aria-hidden="true" class="project-art art-digits"><span class="art-small">COMPUTER VISION / 2026</span><div class="digits-art"><span>3</span><span>8</span><span>2</span><span>9</span><span>1</span></div><span class="art-artifact">IMAGE → PREDICTION</span></div><div class="project-info"><span class="project-count">DEEP LEARNING</span><h3>Multi-Digit Handwritten Number Recognition</h3><p>A convolutional neural network trained to identify complete five-digit handwritten sequences from synthetic MNIST composites, with separate evaluation for digit-level and full-sequence accuracy.</p><p class="project-tech">Python / TensorFlow / Keras / MNIST</p><button class="project-more" data-detail="project-digits" type="button">View project details <span aria-hidden="true">↗</span></button></div></article>
 <article class="project-entry project-entry-reverse reveal"><div aria-hidden="true" class="project-art art-sentiment"><span class="art-small">NATURAL LANGUAGE PROCESSING / 2026</span><div class="sentiment-typography"><span>positive.</span><span>neutral.</span><span>negative.</span></div><span class="art-artifact">TEXT → SIGNAL</span></div><div class="project-info"><span class="project-count">MACHINE LEARNING</span><h3>Text Sentiment Analysis with TF-IDF &amp; SGD</h3><p>An English-language text classification pipeline using TF-IDF unigrams and bigrams with a regularized SGD classifier to distinguish positive, neutral, and negative sentiment.</p><p class="project-tech">Python / Scikit-learn / NLP / TF-IDF</p><button class="project-more" data-detail="project-sentiment" type="button">View project details <span aria-hidden="true">↗</span></button></div></article>
-<article class="project-entry reveal"><div aria-hidden="true" class="project-art art-graph"><span class="art-small">KNOWLEDGE GRAPHS / 2025</span><svg focusable="false" role="presentation" viewbox="0 0 400 250"><g fill="none" opacity=".85" stroke="currentColor" stroke-width="1.3"><path d="M78 129 177 49 307 89 337 185 205 213 78 129 205 213 177 49M78 129 307 89 205 213"></path></g><g fill="#e6a76f" stroke="#112f2a" stroke-width="4"><circle cx="78" cy="129" r="13"></circle><circle cx="177" cy="49" r="10"></circle><circle cx="307" cy="89" r="13"></circle><circle cx="337" cy="185" r="10"></circle><circle cx="205" cy="213" r="15"></circle></g><g fill="#c8d9cd" font-size="12"><text x="35" y="153">artwork</text><text x="141" y="28">artist</text><text x="276" y="65">style</text><text x="307" y="217">country</text></g></svg><span class="art-artifact">RDF → PATTERN → SPARQL</span></div><div class="project-info"><span class="project-count">SEMANTIC TECHNOLOGIES</span><h3>Pattern Miner for Art Knowledge Graphs</h3><p>A Python tool that analyzes RDF artwork graphs to uncover recurring relationships and produce SPARQL macros for semi-automated ontology enrichment.</p><p class="project-tech">Python / RDFLib / NetworkX / SPARQL</p><button class="project-more" data-detail="project-pattern" type="button">View project details <span aria-hidden="true">↗</span></button></div></article>
+<article class="project-entry reveal"><div aria-hidden="true" class="project-art art-graph"><span class="art-small">KNOWLEDGE GRAPHS / 2025</span><svg focusable="false" role="presentation" viewbox="0 0 400 250"><g fill="none" opacity=".85" stroke="currentColor" stroke-width="1.3"><path d="M78 129 177 49 307 89 337 185 205 213 78 129 205 213 177 49M78 129 307 89 205 213"></path></g><g fill="#e6a76f" stroke="#112f2a" stroke-width="4"><circle cx="78" cy="129" r="13"></circle><circle cx="177" cy="49" r="10"></circle><circle cx="307" cy="89" r="13"></circle><circle cx="337" cy="185" r="10"></circle><circle cx="205" cy="213" r="15"></circle></g><g fill="#c8d9cd" font-size="12"><text x="35" y="153">artwork</text><text x="141" y="28">artist</text><text x="276" y="65">style</text><text x="307" y="217">country</text></g></svg><span class="art-artifact">RDF → PATTERN → SPARQL</span></div><div class="project-info"><span class="project-count">SEMANTIC TECHNOLOGIES</span><h3>Pattern Miner for Art Knowledge Graphs</h3><p>A Python tool that analyzes RDF artwork graphs to uncover recurring relationships and produce SPARQL macros for semi- ontology enrichment.</p><p class="project-tech">Python / RDFLib / NetworkX / SPARQL</p><button class="project-more" data-detail="project-pattern" type="button">View project details <span aria-hidden="true">↗</span></button></div></article>
 <article class="project-entry project-entry-reverse reveal"><div aria-hidden="true" class="project-art art-books"><span class="art-small">SOFTWARE DESIGN / 2024</span><div class="books-art"><span></span><span></span><span></span><span></span></div><span class="art-artifact">REQUIREMENTS → UML</span></div><div class="project-info"><span class="project-count">SYSTEMS ANALYSIS</span><h3>Online Bookstore System</h3><p>Led the development team’s systems analysis and modeling work, including requirements and UML diagrams for a bookstore platform with customer, inventory, and order-management workflows.</p><p class="project-tech">Requirements Analysis / UML / System Design</p><button class="project-more" data-detail="project-bookstore" type="button">View project details <span aria-hidden="true">↗</span></button></div></article>
 <article class="project-entry reveal"><div aria-hidden="true" class="project-art art-health"><span class="art-small">FUZZY SYSTEMS / 2024</span><svg focusable="false" role="presentation" viewbox="0 0 430 190"><path d="M3 115 H73 l24-51 39 102 30-80 34 29 H427" fill="none" stroke="#ffe0b1" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M3 140 H427" fill="none" opacity=".35" stroke="#f6d8a4" stroke-width="1"></path><circle cx="97" cy="64" fill="#ed6e4e" r="7"></circle></svg><span class="art-artifact">VITALS → FUZZY ASSESSMENT</span></div><div class="project-info"><span class="project-count">INTELLIGENT APPLICATIONS</span><h3>Health Monitoring System with Fuzzy Logic</h3><p>Led a health-monitoring project that uses fuzzy rules to interpret temperature, pulse rate, and SpO₂, with a Tkinter GUI and supporting Go/Rust API integrations for AI-generated suggestions.</p><p class="project-tech">Python / Fuzzy Logic / Tkinter / Go / Rust</p><button class="project-more" data-detail="project-health" type="button">View project details <span aria-hidden="true">↗</span></button></div></article>
 </div>
@@ -1026,41 +1150,44 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9fe3e5; outline-offs
   });
 
   const records = {
-    'paper-pbft': {
-      type: 'RESEARCH MANUSCRIPT / IN PROGRESS',
-      title: 'A Proposed Method for Adaptive Leader Selection and Replacement in PBFT Based on Behavioral Trust and Network Conditions',
-      subtitle: 'A. HosseinpurBarzegar · S. PashaZade',
-      summary: 'This proposed research examines how to select and replace PBFT leaders without confusing network instability with malicious node behavior.',
-      method: 'The approach explicitly separates long-term Behavioral Trust from short-term Network Suitability. Behavior-derived evidence determines whether a node is eligible, while current quality-of-service characteristics determine whether it is presently suitable for leadership. Leader replacement can be driven by sustained network underperformance without automatically penalizing trust, whereas evidence of Byzantine misbehavior triggers different treatment.',
-      points: ['Behavioral eligibility and network suitability are assessed independently.', 'Network indicators include delay, jitter, packet loss and timeouts; these are not by themselves evidence of malicious behavior.', 'Candidate selection combines the two assessments, and the reason for replacement determines whether a trust penalty is warranted.'],
-      note: 'Status: In progress. This is a proposed research method, not a claim of externally verified experimental performance.'
-    },
-    'paper-adversarial': {
-      type: 'RESEARCH MANUSCRIPT / IN PROGRESS',
-      title: 'Artificial Intelligence Under Threat: An Analysis of Adversarial Attacks',
-      subtitle: 'A. HosseinpurBarzegar · E. Tashkhisi',
-      summary: 'A research review of vulnerabilities in modern AI and machine-learning systems, and the consequences of adversarial manipulation.',
-      method: 'The accompanying Persian draft examines attacks throughout the machine-learning life cycle and compares them by attack phase, attacker knowledge and objective. The paper surveys technical, economic and security consequences across multiple application domains, along with defense strategies and the practical difficulty of making models robust.',
-      points: ['Covers poisoning and evasion attacks, including white-box, gray-box and black-box threat models.', 'Reviews case studies and implications for security-critical intelligent systems.', 'Discusses adversarial training, anomaly detection, federated approaches, adaptive learning and layered defenses.'],
-      note: 'Status: In progress. The English title follows the supplied CV; the accompanying working manuscript is in Persian.'
-    },
-    'paper-ransomware': {
-      type: 'CONFERENCE PAPER / ACCEPTED 2024',
-      title: 'Early Detection and Defense Against Ransomware Attacks',
-      subtitle: 'A. HosseinpurBarzegar · E. Tashkhisi · International Conference on Engineering and Information Technology, London, UK',
-      summary: 'This paper investigates detecting ransomware before files are encrypted and examines defense and mitigation mechanisms.',
-      method: 'The supplied manuscript describes a two-stage detection approach: SHA-256 file-signature comparison followed by machine-learning analysis of application programming interface (API) calls. It also discusses complementary defenses such as distributed storage and strategies that improve resilience and recovery.',
-      points: ['Emphasizes early detection at the pre-encryption stage.', 'Studies signature-based recognition alongside behavior-based API analysis, including a set of fourteen informative API calls mentioned in the manuscript.', 'Surveys defensive measures, impact on organizations, and future work such as federated learning and distributed defenses.'],
-      note: 'Status per CV: Accepted, 2024. No DOI or publisher-hosted full text was provided, so this page does not imply an online publication.'
-    },
     'paper-recommender': {
       type: 'CONFERENCE PAPER / ACCEPTED 2024',
       title: 'The Importance of Using User Data in Building Intelligent Recommender Systems for Providing Personalized Services',
-      subtitle: 'M. Zakizadeh · A. HosseinpurBarzegar · National Conference on New Technologies in Electrical, Computer, and Mechanical Engineering of Iran',
-      summary: 'An examination of how user information and behavioral data can help recommender systems deliver more relevant digital experiences.',
-      method: 'The paper compares collaborative filtering, content-based filtering and hybrid filtering as ways to create personalized recommendations from behavioral and preference data. It also considers machine-learning and neural-network approaches, and discusses the broader opportunities and limitations associated with individualized digital services.',
-      points: ['Explores user profiles, interaction histories, ratings and other relevant signals.', 'Reviews privacy, data quality, scalability and changing preferences as core design challenges.', 'The attached English file is an AI-assisted translation of an original Persian manuscript.'],
-      note: 'Status per CV: Accepted, 2024. The supplied text describes proposed approaches; no independent deployment or measured uplift is asserted here.'
+      subtitle: 'Mahdiyeh Zakizadeh · Aylin Hosseinpour Barzegar · National Conference on New Technologies in Electrical, Computer, and Mechanical Engineering of Iran',
+      summary: 'This paper explores how purchase history, ratings, and user profiles can help provide personalized recommendations. It compares collaborative filtering, which finds similarities between users, and content-based filtering, which recommends items based on individual interests. It also explains how hybrid methods combine both approaches. The proposed system uses machine learning to improve recommendations as users’ preferences change over time. The paper also discusses challenges such as protecting user privacy and updating recommendations for large numbers of users. Data anonymization and distributed processing are suggested as possible solutions to these challenges.',
+      method: '',
+      points: [],
+      note: ''
+    },
+
+    'paper-ransomware': {
+      type: 'CONFERENCE PAPER / ACCEPTED 2024',
+      title: 'Early Detection and Defense Against Ransomware Attacks',
+      subtitle: 'Aylin Hosseinpour Barzegar · Elham Tashkhisi · International Conference on Engineering and Information Technology, London, UK',
+      summary: 'This paper examines how to identify ransomware before it encrypts files. The detection workflow first compares a file’s SHA-256 hash with known signatures. For unmatched files, a sandbox records application programming interface (API) calls, and a random forest classifier evaluates the behaviour observed before encryption begins. The paper discusses 14 API calls whose frequencies differ between ransomware and legitimate software. These behavioural features complement signature matching when a file has no known signature. The paper also considers how distributed storage can support recovery if detection comes too late.',
+      method: '',
+      points: [],
+      note: ''
+    },
+
+    'paper-adversarial': {
+      type: 'CONFERENCE PAPER / ACCEPTED 2026',
+      title: 'A Comprehensive Review of Machine Learning Vulnerabilities to Adversarial Attacks and Defensive Strategies',
+      subtitle: 'Aylin Hosseinpour Barzegar · Elham Tashkhisi · 19th International Conference on Innovative Technologies in Sciences, Engineering and Technology, Vilnius, Lithuania',
+      summary: 'This narrative review organizes adversarial attacks along three dimensions: when an attack occurs, what the attacker knows about the model, and what the attacker aims to achieve. It distinguishes training data poisoning from evasion at inference and examines how manipulated feedback can influence subsequent model updates. The review compares adversarial training, defensive distillation, and anomaly detection. It explains why strong performance on unmodified inputs provides limited evidence of robustness and recommends testing defences under explicitly stated threat models, monitoring deployed models, and reassessing them as attack strategies evolve.',
+      method: '',
+      points: [],
+      note: ''
+    },
+
+    'paper-av-iot': {
+      type: 'RESEARCH MANUSCRIPT / UNDER REVIEW',
+      title: 'Security and Economic Implications of Adversarial Attacks on Autonomous Vehicles and the Internet of Things',
+      subtitle: 'Elham Tashkhisi · Aylin Hosseinpour Barzegar · 29th International Conference on Information Technology, Computer and Telecommunication, Barcelona, Spain',
+      summary: 'This manuscript compares empirical studies and technical reports on adversarial attacks in autonomous vehicles and Internet of Things networks. It examines how manipulated inputs can cause errors in traffic sign recognition and obstacle detection, and how they can impair intrusion detection in connected devices. The analysis traces how these failures can lead to service interruptions, system repairs, and recovery costs. It distinguishes documented technical failures from potential financial consequences. Available cost data rarely isolate adversarial machine learning incidents, limiting the precision of economic loss estimates.',
+      method: '',
+      points: [],
+      note: ''
     },
     'project-digits': {
       type: 'ACADEMIC PROJECT / 2026',
