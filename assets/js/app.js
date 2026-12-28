@@ -163,4 +163,82 @@
     }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
     sections.forEach(section => activeObserver.observe(section));
   }
+
+  // The runner is decorative only. Cactus pass times are aligned with the
+  // dinosaur's jumps using the actual rendered stage width.
+  const runnerStage = $('.runner-stage');
+  if (runnerStage) {
+    const runnerDino = $('.runner-dino', runnerStage);
+    const runnerObstacles = $$('.runner-obstacle', runnerStage);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let runnerJumpAnimation = null;
+    let runnerResizeTimer = null;
+
+    const setupRunnerAnimation = () => {
+      if (!runnerDino || runnerObstacles.length === 0) return;
+
+      if (reduceMotion.matches || typeof runnerDino.animate !== 'function') {
+        runnerJumpAnimation?.cancel();
+        runnerJumpAnimation = null;
+        return;
+      }
+
+      const stageWidth = runnerStage.clientWidth;
+      const dinoLeft = parseFloat(getComputedStyle(runnerDino).left) || 24;
+      const dinoWidth = runnerDino.getBoundingClientRect().width;
+      const obstacleWidth = runnerObstacles[0].getBoundingClientRect().width;
+      const startX = stageWidth + 20;
+      const endX = -obstacleWidth - 20;
+      const travel = startX - endX;
+
+      // Keep obstacle speed reasonably consistent on narrow and wide screens.
+      const cycle = Math.max(3800, Math.min(7600, (travel / 140) * 1000));
+      runnerStage.style.setProperty('--runner-cycle', `${cycle}ms`);
+      runnerStage.style.setProperty('--runner-travel', `${travel}px`);
+
+      const collisionX = dinoLeft + dinoWidth * 0.35;
+      const crossingFraction = Math.max(0.05, Math.min(0.95, (startX - collisionX) / travel));
+      const passFractions = [0.22, 0.72];
+
+      runnerObstacles.forEach((obstacle, index) => {
+        const progressAtStart = (crossingFraction - passFractions[index] + 1) % 1;
+        obstacle.style.animation = 'none';
+        obstacle.offsetWidth;
+        obstacle.style.animationName = 'runner-obstacle-travel';
+        obstacle.style.animationTimingFunction = 'linear';
+        obstacle.style.animationIterationCount = 'infinite';
+        obstacle.style.animationDuration = `${cycle}ms`;
+        obstacle.style.animationDelay = `${-(progressAtStart * cycle)}ms`;
+      });
+
+      // Each 1.6-second jump begins shortly before the cactus reaches the
+      // dinosaur and lands only after the cactus has passed its body.
+      const frames = [{ offset: 0, transform: 'translateY(0)' }];
+      passFractions.forEach(passFraction => {
+        const start = passFraction * cycle - 700;
+        frames.push(
+          { offset: start / cycle, transform: 'translateY(0)', easing: 'cubic-bezier(.2,.7,.25,1)' },
+          { offset: (start + 180) / cycle, transform: 'translateY(-28px)', easing: 'cubic-bezier(.2,.7,.25,1)' },
+          { offset: (start + 420) / cycle, transform: 'translateY(-74px)' },
+          { offset: (start + 1100) / cycle, transform: 'translateY(-74px)', easing: 'cubic-bezier(.45,0,.8,.35)' },
+          { offset: (start + 1600) / cycle, transform: 'translateY(0)' }
+        );
+      });
+      frames.push({ offset: 1, transform: 'translateY(0)' });
+
+      runnerJumpAnimation?.cancel();
+      runnerJumpAnimation = runnerDino.animate(frames, {
+        duration: cycle,
+        iterations: Infinity,
+        easing: 'linear'
+      });
+    };
+
+    setupRunnerAnimation();
+    window.addEventListener('resize', () => {
+      clearTimeout(runnerResizeTimer);
+      runnerResizeTimer = setTimeout(setupRunnerAnimation, 140);
+    });
+    reduceMotion.addEventListener?.('change', setupRunnerAnimation);
+  }
 })();
